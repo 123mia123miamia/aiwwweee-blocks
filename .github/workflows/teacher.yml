@@ -1,8 +1,12 @@
 name: המורה של מרכז הנתונים
-# four times a day the hidden teacher works on GitHub's computers and saves what it learned in the data branch
+# every two hours (and right after every update of the page) the hidden teacher works on GitHub's computers
+# and saves what it learned in the data branch
 on:
   schedule:
-    - cron: '23 */3 * * *'
+    - cron: '17 */2 * * *'
+  push:
+    branches: [main]
+    paths: ['index.html', 'tools/teacher-run.mjs', '.github/workflows/teacher.yml']
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -12,7 +16,7 @@ concurrency:
 jobs:
   teach:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
