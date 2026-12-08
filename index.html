@@ -1602,7 +1602,7 @@ function dist(a, b){ // edit distance where swapping two letters counts as one m
   }
   return d[m][n];
 }
-const EXTRA_WORDS = 'בוטי קופץ קופצת קפיצה לקפוץ יקפוץ הולך הולכת רץ רצה זז נוסע טס מתרוצץ מסתובב סיבוב מסובב להסתובב רוקד ריקוד לרקוד גדל גדול להגדיל קטן מתכווץ להקטין משנה צבע צבעים צבעוני מחליף נעלם מתחבא נסתר מקום אחר אקראי חדש למרכז לאמצע נקודה נקודות ניקוד מקבל מקבלים מוזיקה שיר מנגינה מנגן לנגן בום פיצוץ מתפוצץ צליל פופ קול אומר אומרת יגיד תגיד אמור להגיד צועק עוקב אחרי העכבר עכבר מצייר ציור לצייר צייר עיגול מעגל ריבוע משולש כוכב פרח בית אדום כחול ירוק צהוב ורוד סגול כתום שחור מהר מהיר לאט איטי הזמן לעולם תמיד פעמים לוחצים לוחץ לחיצה עליו רווח מקש חץ חצים החיצים ימינה שמאלה למעלה למטה שליטה לשלוט משחק תפוס לתפוס בורח קשה נוגע קצה שלום היי יש תודה ביי כשלוחצים כשלוחץ מחק תמחק למחוק מחיקה נקה תנקה לנקות אפס לאפס הכול הכל בלוקים הבלוקים קוד הקוד אחרון האחרון מחדש התחל להתחיל תתחיל פרויקט רוצה רוצים בבקשה עכשיו שמים שמיים לשמיים לשמים ואז אחר כך ואחר אחרי ואחרי ולבסוף ובסוף לבסוף בסוף'.split(' ');
+const EXTRA_WORDS = 'בוטי קופץ קופצת קפיצה לקפוץ יקפוץ הולך הולכת רץ רצה זז נוסע טס מתרוצץ מסתובב סיבוב מסובב להסתובב רוקד ריקוד לרקוד גדל גדול להגדיל קטן מתכווץ להקטין משנה צבע צבעים צבעוני מחליף נעלם מתחבא נסתר מקום אחר אקראי חדש למרכז לאמצע נקודה נקודות ניקוד מקבל מקבלים מוזיקה שיר מנגינה מנגן לנגן בום פיצוץ מתפוצץ צליל פופ קול אומר אומרת יגיד תגיד אמור להגיד צועק עוקב אחרי העכבר עכבר מצייר ציור לצייר צייר עיגול מעגל ריבוע משולש כוכב פרח בית אדום כחול ירוק צהוב ורוד סגול כתום שחור מהר מהיר לאט איטי הזמן לעולם תמיד פעמים לוחצים לוחץ לחיצה עליו רווח מקש חץ חצים החיצים ימינה שמאלה למעלה למטה שליטה לשלוט משחק תפוס לתפוס בורח קשה נוגע קצה שלום היי יש תודה ביי כשלוחצים כשלוחץ מחק תמחק למחוק מחיקה נקה תנקה לנקות אפס לאפס הכול הכל בלוקים הבלוקים קוד הקוד אחרון האחרון מחדש התחל להתחיל תתחיל פרויקט רוצה רוצים בבקשה עכשיו שמים שמיים לשמיים לשמים ואז אחר כך ואחר אחרי ואחרי ולבסוף ובסוף לבסוף בסוף שנייה שניה שניות שנייתיים דקה דקות חצי רבע מאה מאות מאתיים אלף אלפים אלפיים אחת אחד שתיים שניים שלוש שלושה ארבע ארבעה חמש חמישה שש שישה שבע שבעה שמונה תשע תשעה עשר עשרה עשרים שלושים ארבעים חמישים שישים שבעים שמונים תשעים משמיע משמיעה להשמיע ישמיע תשמיע יורה יורק יורקת לירות אש לייזר חוזר חוזרת לחזור יחזור גבוה גבוהה נמוך הפתעה סלטה מחליק מחליקה קרח כדור שמחה משמחה צוחק צוחקת שבו נותן נותנת מרוויח מרוויחים מקבלת שואל שואלת מספר מברך פעם בכל לפעמים ביחד עם שוב פתאום מהר מהירות לאט עוד יותר פחות הרבה קצת סביב מסביב עיגולים במקום הלוך חזור שני שתי'.split(' ');
 let LEX = null;
 const LESSON_KEYS = new Set(); // the meaning-keys of every sentence בוטי-AI knows
 function lexicon(){
@@ -1636,6 +1636,38 @@ function fixLayout(w){
   if (!/^[a-z,.;']{2,}$/i.test(w) || ENGLISH_OK.has(w.toLowerCase())) return w;
   return w.toLowerCase().split('').map(c => LAYOUT[c] || c).join('').replace(/[כמנפצ]$/, c => ({'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'})[c]);
 }
+const NW_UNIT = {'אחת':1,'אחד':1,'שתיים':2,'שניים':2,'שתי':2,'שני':2,'שלוש':3,'שלושה':3,'ארבע':4,'ארבעה':4,'חמש':5,'חמישה':5,'שש':6,'שישה':6,'שבע':7,'שבעה':7,'שמונה':8,'תשע':9,'תשעה':9};
+const NW_TEN = {'עשר':10,'עשרה':10,'עשרים':20,'שלושים':30,'ארבעים':40,'חמישים':50,'שישים':60,'שבעים':70,'שמונים':80,'תשעים':90};
+const NW_BIG = {'מאה':100,'מאתיים':200,'אלף':1000,'אלפיים':2000};
+function numWords(text){
+  return String(text).split(/(["״“”„][^"״“”„]*["״“”„])/).map((part, qi) => {
+    if (qi % 2) return part;
+    const w = part.split(/(\s+)/), out = [];
+    for (let i = 0; i < w.length; i++) {
+      if (!w[i].trim()) { out.push(w[i]); continue; }
+      // read a run of number words: שלוש מאות ועשרים ושלוש
+      let j = i, total = 0, cur = 0, n = 0, big = false;
+      while (j < w.length) {
+        if (!w[j].trim()) { j++; continue; }
+        const x = n ? w[j].replace(/^ו/, '') : w[j];
+        if (NW_UNIT[x] != null && w[j + 2] === 'מאות') { cur += NW_UNIT[x] * 100; j += 3; n += 2; big = true; continue; }
+        if (NW_UNIT[x] != null && (w[j + 2] === 'אלפים' || w[j + 2] === 'אלף')) { total += (cur + NW_UNIT[x]) * 1000; cur = 0; j += 3; n += 2; big = true; continue; }
+        if (NW_UNIT[x] != null && (w[j + 2] === 'עשר' || w[j + 2] === 'עשרה') && NW_UNIT[x] > 0) { cur += 10 + NW_UNIT[x]; j += 3; n += 2; big = true; continue; }
+        if (NW_BIG[x] != null) { if (NW_BIG[x] >= 1000) { total += (cur || 1) * NW_BIG[x]; cur = 0; } else cur += NW_BIG[x]; j++; n++; big = true; continue; }
+        if (NW_TEN[x] != null) { cur += NW_TEN[x]; j++; n++; if (NW_TEN[x] > 10) big = true; continue; }
+        if (NW_UNIT[x] != null && n) { cur += NW_UNIT[x]; j++; n++; continue; }
+        break;
+      }
+      // only numbers the old way could not read (11 and up, or several words); "שלוש פעמים" stays as it is
+      if (n && (big || n > 1) && total + cur > 10) {
+        while (j > i && !w[j - 1].trim()) j--;
+        out.push(String(total + cur)); i = j - 1; continue;
+      }
+      out.push(w[i]);
+    }
+    return out.join('');
+  }).join('');
+}
 function correct(text){
   // keep anything inside quotes exactly as written
   return text.split(/(["״“”„][^"״“”„]*["״“”„])/).map((part, i) => i % 2 ? part :
@@ -1658,7 +1690,7 @@ function matchInfo(A, B){
   rest.forEach(w => {
     // "soft": same word with a missing vowel letter or a boy/girl ending (גדל/גדול, כחול/כחולה)
     const sw = soundOf(w), fw = finals(w);
-    let f = w.length > 2 && B.find(x => !used.has(x) && (sw.length >= 2 && soundOf(x) === sw || finals(x) === fw + 'ה' || fw === finals(x) + 'ה'));
+    let f = w.length > 2 && B.find(x => !used.has(x) && (sw.length >= 2 && soundOf(x) === sw && finals(x)[0] === fw[0] || finals(x) === fw + 'ה' || fw === finals(x) + 'ה'));
     if (f) { hit++; fuzzy++; used.add(f); return; }
     // "hard": one letter wrong or two letters swapped
     f = w.length > 3 && B.find(x => !used.has(x) && x.length > 2 && Math.abs(x.length - w.length) <= 1 && near(fw, x));
@@ -1683,7 +1715,7 @@ function wordsLike(w){
   const sw = soundOf(w), fw = finals(w);
   for (const x of POST.keys()) {
     if (x === w) continue;
-    if (w.length > 2 && (sw.length >= 2 && soundOf(x) === sw || finals(x) === fw + 'ה' || fw === finals(x) + 'ה')) out.push(x);
+    if (w.length > 2 && (sw.length >= 2 && soundOf(x) === sw && finals(x)[0] === fw[0] || finals(x) === fw + 'ה' || fw === finals(x) + 'ה')) out.push(x);
     else if (w.length > 3 && x.length > 2 && Math.abs(x.length - w.length) <= 1 && near(fw, x)) out.push(x);
   }
   if (LIKE.size > 5000) LIKE.clear();
@@ -1824,6 +1856,7 @@ function chain(text){
    other options are tried. What passes is built, and learned, so next time it simply knows it. */
 const NUM_HE = {'פעמיים':2,'שתיים':2,'שלוש':3,'ארבע':4,'חמש':5,'שש':6,'שבע':7,'שמונה':8,'תשע':9,'עשר':10};
 const FOREVER_RE = /(^|\s)ו?(כל הזמן|לעולם|תמיד|בלי הפסקה|ללא הפסקה|שוב ושוב|לנצח)(?=\s|$)/;
+const EVERY_RE = /(^|\s)ו?(?:בכל|כל)\s+(?:(\d+(?:\.\d+)?)\s+)?(?:(חצי)\s+)?(?:שנייה|שניה|שניות|(דקה|דקות))(?=\s|$)/;
 const REP_RE = /(^|\s)(\d{1,3}|פעמיים|שתיים|שלוש|ארבע|חמש|שש|שבע|שמונה|תשע|עשר)(\s+פעמים)?(?=\s|$)/;
 const ARROW_HE = {'ימינה':'ArrowRight','שמאלה':'ArrowLeft','למעלה':'ArrowUp','למטה':'ArrowDown'};
 const escRe = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -1856,11 +1889,37 @@ function splitRequest(text){
   const names = sprites.map(sp => sp.name).filter(n => n.length > 1).map(escRe);
   const others = names.length > 1 ? '|ו(?:ה)?(?:' + names.join('|') + ')\\s' : '';
   const parts = t.split(new RegExp('\\s*,\\s*|\\s+וגם\\s+|\\s(?=ו?(?:כש|כאשר\\s)\\S)|\\s(?=ו(?:כל הזמן|לעולם|תמיד)\\s)' + (others ? '|\\s(?=' + others.slice(1) + ')' : '')));
-  return parts.map(x => x.trim()).filter(Boolean);
+  const out = [];
+  parts.map(x => x.trim()).filter(Boolean).forEach(x => x.split(CHAIN_WORDS).map(y => y.trim()).filter(Boolean).forEach((y, i) => out.push(i ? '\u0002' + y : y)));
+  return out;
+}
+const sharesWord = (text, l) => { const a = tokSet(text); a.delete('בוטי'); return l.qs.some(q => matchInfo([...a], [...tokSet(q)]).score > 0); };
+// sounds by name, and points: built directly, no lesson needed
+const SOUND_HE = Object.fromEntries(SOUNDS.map(([id, he]) => [he, id]));
+function directCands(text){
+  const all = directCands0(text), t = ' ' + text.replace(/^בוטי\s+/, '') + ' ';
+  return all.filter(c => { const left = c.left ? tokSet(c.left) : tokSet(c.m ? t.replace(c.m, ' ') : t); left.delete('בוטי'); delete c.m; delete c.left; return !left.size || c.loose && left.size <= 3; });
+}
+function directCands0(text){
+  const t = ' ' + text.replace(/^בוטי\s+/, '') + ' ', out = [];
+  // dressing up: "הופך לדרקון", "מתחפש לחתול"
+  const cm = t.match(/\s(?:ו?(?:הופך|הופכת|נהיה|נהיית|מתחפש|מתחפשת|הוא|היא)\s+(?:ל|ל?ה)?)(\S+)/);
+  if (cm) { const c = CHARS.find(([n]) => n === cm[1] || 'ה' + n === cm[1] || 'ל' + n === cm[1]); if (c) out.push({body: c[1], score: .8, label: `בוטי הופך ל${c[0]}`, m: cm[0], loose: true}); }
+  const sm = t.match(/\s(?:ו?(?:משמיע|משמיעה|להשמיע|ישמיע|תשמיע|עושה|יורה|יורקת?)\s+(?:צליל\s+(?:של\s+)?|קול\s+(?:של\s+)?|רעש\s+(?:של\s+)?)?)(\S+)/);
+  const sw = sm && sm[1].replace(/^ה/, ''), loud = sw && SOUND_HE[sw] && (/משמיע|להשמיע|ישמיע|תשמיע/.test(sm[0]) || /^(בום|פופ|לייזר|צפצוף|קסם)$/.test(sw));
+  if (loud) out.push({body: `snd ${SOUND_HE[sw]}`, score: .8, label: `משמיע ${sw}`, m: sm[0] + ' '});
+  else { const ym = t.match(/\sו?יורה\s+(?:\S+\s+)?(?:לייזר|יריות|קרן)\s/); if (ym) out.push({body: 'snd laser; chcolor 25; wait 0.1; chcolor -25', score: .8, label: 'יורה לייזר', m: ym[0]}); }
+  const mv = t.match(/\s(?:ו?(?:זז|זזה|הולך|הולכת|צועד|צועדת|רץ|רצה|נוסע|נוסעת))\s+(?:(ימינה|שמאלה|למעלה|למטה|קדימה)\s+)?(\d+)\s+(?:צעדים|צעד|פיקסלים)(?:\s+(ימינה|שמאלה|למעלה|למטה|קדימה))?\s/);
+  if (mv) { const n = +mv[2], d = mv[1] || mv[3] || 'קדימה', code = {'ימינה': `chx ${n}`, 'שמאלה': `chx -${n}`, 'למעלה': `chy ${n}`, 'למטה': `chy -${n}`, 'קדימה': `move ${n}`}[d];
+    out.push({body: code, score: .8, label: `זז ${n} צעדים ${d}`, m: mv[0]}); }
+  const pm = t.match(/\s(?:ו?(?:מקבלים|מקבל|מקבלת|מרוויחים|מרוויח|מרוויחה|נותן|נותנת|מוסיף|מוסיפה|תוסיף|עוד))\s+(?:(\d+)\s+)?(נקודה|נקודות)\s/);
+  if (pm) out.push({body: `chscore ${+pm[1] || 1}`, score: .8, label: `מקבלים ${+pm[1] || 1} ${+pm[1] > 1 ? 'נקודות' : 'נקודה'}`, m: pm[0]});
+  return out;
 }
 // what can be built for one part ("קופץ ומסתובב"): several options, best first
 function partCands(text, deep){
   const q = /בוטי/.test(text) ? text : 'בוטי ' + text, out = [];
+  directCands(text).forEach(c => out.push(c));
   const add = (dsl, score, label) => {
     if (!dsl) return; const st = parseDSL(dsl);
     if (st.length !== 1 || st[0][0].op !== 'flag' || st[0].length < 2) return;
@@ -1871,7 +1930,7 @@ function partCands(text, deep){
     add(l.dsl, score, label);
   };
   const L = bestLesson(q); if (L && L.score >= .45) addN(L.l, L.score - .15 * L.missing.filter(w => !/^\d+$/.test(w)).length - (L.hard ? .2 : 0), L.q);
-  const nn = brainThink(q, false); if (nn) nn.top.slice(0, deep ? 5 : 3).forEach(t => { if (t.l && t.p >= (deep ? .06 : .15)) addN(t.l, .3 + t.p * .5, t.l.qs[0]); });
+  const nn = brainThink(q, false); if (nn) nn.top.slice(0, deep ? 5 : 3).forEach(t => { if (t.l && t.p >= (deep ? .06 : .15) && (t.p >= .5 || sharesWord(text, t.l))) addN(t.l, .3 + t.p * .5, t.l.qs[0]); });
   const u = understand(q); if (u.length === 1 && u[0].blocks[0].op === 'flag') add(toDSL(u[0].blocks), .55, u[0].label.replace(/^[^:]*:\s*/, ''));
   // "קופץ, מסתובב ואומר שלום": each action by itself, one after the other
   const subs = text.replace(/^בוטי\s+/, '').split(new RegExp(CHAIN_WORDS.source + '|\\s(?=ו(?!ה?(?:עכבר|קצה)\\s|רוד)\\S{2,})')).map(x => x && x.trim().replace(/^ו/, '')).filter(Boolean);
@@ -1882,11 +1941,11 @@ function partCands(text, deep){
   return out.sort((a, b) => b.score - a.score).slice(0, deep ? 6 : 4);
 }
 function partCands1(text){
-  const q = 'בוטי ' + text, L = bestLesson(q); let best = null;
+  const q = 'בוטי ' + text, L = bestLesson(q); let best = directCands(text)[0] || null;
   const take = (dsl, score, label) => { const st = parseDSL(dsl); if (st.length === 1 && st[0][0].op === 'flag' && st[0].length > 1 && (!best || score > best.score)) best = {body: toDSL(st[0].slice(1)), score, label}; };
   const adapt = (l, q) => { for (const x of [q, ...l.qs]) { const ad = adaptNumbers(l.dsl, x, text); if (ad !== l.dsl) return ad; } return l.dsl; };
   if (L && L.score >= .45) take(adapt(L.l, L.q), L.score - .15 * L.missing.filter(w => !/^\d+$/.test(w)).length - (L.hard ? .2 : 0), L.q);
-  const nn = brainThink(q, false), t = nn && nn.top[0]; if (t && t.l && t.p >= .3) take(adapt(t.l, t.l.qs[0]), .3 + t.p * .5, t.l.qs[0]);
+  const nn = brainThink(q, false), t = nn && nn.top[0]; if (t && t.l && t.p >= .3 && (t.p >= .5 || sharesWord(text, t.l))) take(adapt(t.l, t.l.qs[0]), .3 + t.p * .5, t.l.qs[0]);
   return best;
 }
 const sayIn = q => { const m = q.match(/["״“”„]([^"״“”„]{1,40})["״“”„]/); return m ? m[1].trim() : null; };
@@ -1895,17 +1954,23 @@ function solve(ask, opt = {}){
   const raw = splitRequest(ask); if (!raw.length || raw.length > 8) return null;
   // read every part: its trigger, its character, how many times, and what it does
   let parts = [];
-  for (const text of raw) {
-    const head = readHead(text); if (head && head.unknown) return null;
+  for (let text of raw) {
+    const cont = text[0] === '\u0002'; if (cont) text = text.slice(1);
+    let head = readHead(text); if (head && head.unknown) return null;
     let rest = head ? head.rest : text, sprite = head && head.sprite || null;
+    const prev = parts[parts.length - 1];
+    if (cont && !head && prev && prev.head) { head = Object.assign({}, prev.head, {rest}); sprite = prev.sprite; }
+    else if (cont && !head && prev) sprite = prev.sprite;
     const words = rest.split(' '), first = words[0] && spriteIn(words[0]);
     if (first && !(head && head.hat === 'click')) { sprite = first; rest = words.slice(1).join(' '); }
     rest = rest.replace(/^(הוא|היא|בוטי)\s+/, '');
-    let forever = false, times = 0;
+    let forever = false, times = 0, every = 0;
+    const ev = (' ' + rest + ' ').match(EVERY_RE);
+    if (ev) { forever = true; every = ev[4] ? 60 * (+ev[2] || 1) : ev[3] === 'חצי' ? .5 : +ev[2] || 1; rest = (' ' + rest + ' ').replace(EVERY_RE, ' ').trim(); }
     if (FOREVER_RE.test(' ' + rest + ' ')) { forever = true; rest = (' ' + rest + ' ').replace(FOREVER_RE, ' ').trim(); }
     const rm = (' ' + rest + ' ').match(REP_RE);
     if (rm && (rm[3] || rm[2] === 'פעמיים')) { times = Math.min(100, +rm[2] || NUM_HE[rm[2]]); rest = (' ' + rest + ' ').replace(REP_RE, ' ').trim(); }
-    parts.push({text, head, sprite, rest: rest.trim(), forever, times, say: sayIn(text)});
+    parts.push({text, head, sprite, rest: rest.trim(), forever, times, every, say: sayIn(text)});
   }
   // a trigger with nothing to do belongs to the part next to it ("בוטי קופץ כשלוחצים רווח")
   for (let i = 0; i < parts.length; i++) {
@@ -1929,25 +1994,26 @@ function solve(ask, opt = {}){
       let body = chosen[i].body;
       if (p.say) body = body.replace(/(sayfor|say) "[^"]*"/, `$1 "${p.say.replace(/"/g, '״')}"`);
       if (p.times) body = `repeat ${p.times} [ ${body} ]`;
-      if (p.forever && !/(^|\s)forever(\s|$)/.test(body)) body = `forever [ ${body}; wait 0.05 ]`;
+      if (p.forever && !/(^|\s)forever(\s|$)/.test(body)) body = `forever [ ${body}; wait ${p.every || 0.05} ]`;
       if (p.head && p.head.wrap) body = p.head.wrap(body);
       const hat = p.head ? p.head.hat : 'flag', sp = p.sprite || cur;
-      if (/(^|\s)forever(\s|$)/.test(body)) { scripts.push({sp, dsl: `${hat}; ${body}`, label: `${p.head ? p.head.label : 'כשלוחצים על ▶'}: ${chosen[i].label}`}); return; }
+      if (/(^|\s)forever(\s|$)/.test(body)) { scripts.push({sp, dsl: `${hat}; ${body}`, label: `${p.head ? p.head.label : 'כשלוחצים על ▶'}: ${chosen[i].label}${howOften(p)}`}); return; }
       const key = sp.name + '|' + hat;
       if (!groups.has(key)) { const g = {sp, hat, bodies: [], labels: [], label: p.head ? p.head.label : 'כשלוחצים על ▶'}; groups.set(key, g); scripts.push(g); }
-      groups.get(key).bodies.push(body); groups.get(key).labels.push(chosen[i].label);
+      groups.get(key).bodies.push(body); groups.get(key).labels.push(chosen[i].label + howOften(p));
     });
     const out = scripts.map(g => g.dsl ? g : {sp: g.sp, dsl: `${g.hat}; ${g.bodies.join('; ')}`, label: `${g.label}: ${g.labels.join(', ')}`});
     const lists = out.map(o => parseDSL(o.dsl)[0]); if (lists.some(l => !l || l.length < 2)) continue;
     tried++;
     const chk = checkTeach(check, lists.map(b => ({blocks: b})));
-    if (!chk.ok) continue;
+    if (!chk.ok || chk.unsure && chosen.some(c => c.score < .6)) continue;
     const onlyMe = out.every(o => o.sp === cur);
     return {out, lists, dsl: out.map(o => o.dsl).join(' || '), parts: parts.length, tried,
       learnable: onlyMe && (!chk.unsure || chosen.every(c => c.score >= .6))};
   }
   return {tried};
 }
+const howOften = p => (p.times ? ` (${p.times} פעמים)` : '') + (p.every ? ` (כל ${p.every === 1 ? 'שנייה' : p.every === 60 ? 'דקה' : p.every + ' שניות'})` : p.forever ? ' (כל הזמן)' : '');
 // put solved code into the right characters
 function placeSolved(sol){
   const mine = []; let other = false;
@@ -1958,7 +2024,8 @@ function placeSolved(sol){
   if (mine.length) addStacks(mine); else if (other) { render(); renderSprites(); }
 }
 // "תעשה כך שבוטי ..." / "אני רוצה ש..." -> "בוטי ..."
-const plainAsk = t => String(t).replace(/^\s*(?:אני\s+רוצה|תעשה|תעשי|תבנה|תכין|תכנת|תדאג|בבקשה)(?:\s+לי)?(?:\s+(?:כך|ככה|שוב))?\s*(?:ש(?=\S))?/, '').replace(/^ש(?=בוטי)/, '').trim() || t;
+const plainAsk = t => plainAsk0(t).replace(/^(?:משחק\s+)?(?:שבו|ש)\s*(?=לוחצ)/, '').replace(/^(?:ו?)(?:לוחצים|לוחץ|לוחצת)\s+על\s+/, 'כשלוחצים על ');
+const plainAsk0 = t => String(t).replace(/^\s*(?:אני\s+רוצה|תעשה|תעשי|תבנה|תכין|תכנת|תדאג|בבקשה)(?:\s+לי)?(?:\s+(?:כך|ככה|שוב))?\s*(?:ש(?=\S))?/, '').replace(/^ש(?=בוטי)/, '').trim() || t;
 // the lessons that share words with a request: the ones worth practising before answering it
 function relatedLessons(text){
   const ws = new Set([...tokSet(text)].filter(w => w.length > 1 && !STOP.has(w))); if (!ws.size) return [];
@@ -1982,12 +2049,15 @@ async function think(ask, raw, pre){
   let tried = 0;
   try {
     const plain = plainAsk(ask), syn = synonymize(plain), variants = [...new Set([ask, plain, syn])];
-    show(`מפרק את הבקשה לחלקים${variants.length > 1 ? ` ומנסה לנסח אותה אחרת: "${syn}"` : ''}…`); await pause(60);
+    show(`מפרק את הבקשה לחלקים${variants.length > 1 ? ` ומנסה לנסח אותה אחרת: "${syn}"` : ''}…`); await pause(0);
     for (const v of variants) { const sol = solve(v, {check: ask}); tried += sol && sol.tried || 0; if (sol && sol.out) return {sol, tried}; }
+    show('מנסה הרבה דרכים לבנות את זה…'); await pause(0);
+    for (const v of variants) { const sol = solve(v, {deep: true, check: ask}); tried += sol && sol.tried || 0; if (sol && sol.out) return {sol, tried}; }
     const rel = relatedLessons(syn);
-    if (BRAIN.ready && rel.length) { show(`מתאמן במוח (רשת הנוירונים) על ${rel.length.toLocaleString('he-IL')} דברים דומים שאני יודע…`); await brainFocus(rel, 2000); }
-    show('מנסה הרבה דרכים לבנות את זה…'); await pause(30);
-    for (const v of variants) { const sol = solve(v, {deep: true, check: ask}); tried += sol && sol.tried || 0; if (sol && sol.out) return {sol, tried}; await pause(0); }
+    if (BRAIN.ready && rel.length) {
+      show(`מתאמן במוח (רשת הנוירונים) על ${rel.length.toLocaleString('he-IL')} דברים דומים שאני יודע…`); await brainFocus(rel, 400);
+      for (const v of variants) { const sol = solve(v, {deep: true, check: ask}); tried += sol && sol.tried || 0; if (sol && sol.out) return {sol, tried}; }
+    }
     return {tried};
   } finally { thinking = false; $('aiGo').disabled = false; }
 }
@@ -1999,7 +2069,7 @@ async function aiBuild(){
 }
 async function aiBuild0(){
   const raw = $('aiIn').value.trim(); if (!raw) return; lastAsk = raw;
-  const ask = correct(raw);
+  const ask = correct(numWords(raw));
   const pre = ask !== raw ? [el('p', `הבנתי שהתכוונת: "${ask}"`, 'fixed')] : [];
   const wipe = wipeKind(ask) || wipeKind(raw);
   if (wipe) { doWipe(wipe, pre); return; }
@@ -2014,7 +2084,8 @@ async function aiBuild0(){
   const les = bestLesson(ask);
   const sure = les && les.score >= .6;
   // a lesson wins outright only if it covers every word of the request (and, for things to say, adds no words of its own)
-  if (sure && !les.missing.length && !les.hard && (!les.extra.length || !les.l.exact) && numbersFit(ask, parseDSL(les.l.dsl))) {
+  if (sure && !les.missing.length && !les.hard && (!les.extra.length || !les.l.exact) && numbersFit(ask, parseDSL(les.l.dsl))
+      && (!les.extra.length || checkTeach(ask, parseDSL(les.l.dsl).map(b => ({blocks: b}))).ok)) {
     addStacks(parseDSL(les.l.dsl));
     aiMsg([...pre, el('p', `אני יודע את זה: "${les.q}". בניתי! ${hint(les.l.dsl)}`)]);
     return;
@@ -2074,11 +2145,11 @@ const hint = dsl => /^\s*flag/.test(dsl) || /\|\|\s*flag/.test(dsl) ? 'לחצו 
 const INTENTS = [
   {name:'קפיצה', re:/קופ[ץצ]|קפיצ|לקפוץ|קפוץ|יקפוץ|קופצת/, ops:['chy','goto','gorand','sety','glide']},
   {name:'סיבוב', re:/מסתובב|סיבוב|להסתובב|מסובב|סביבון|גלגלון|מתנדנד/, ops:['turnR','turnL','point']},
-  {name:'דיבור', re:/אומר|אומרת|תגיד|להגיד|יגיד|אמור|צועק|שואל|מספר|מברך|סופר|ספירה|יספור|לספור|תספור|בדיחה|חידה/, ops:['say','sayfor']},
+  {name:'דיבור', re:/צוחק|צוחקת|מצחקק|מתעטש|מתעטשת|אומר|אומרת|תגיד|להגיד|יגיד|אמור|צועק|שואל|מספר|מברך|סופר|ספירה|יספור|לספור|תספור|בדיחה|חידה/, ops:['say','sayfor']},
   {name:'ציור', re:/מצייר|ציור|לצייר|צייר|שובל/, ops:['pendown']},
   {name:'מוזיקה', re:/מנגן|מנגינה|מוזיקה|שיר|\sשר\s|\sתו\s|לנגן|פסנתר|גיטרה|חליל|תזמורת|סולם/, ops:['note','snd','drum']},
   {name:'תופים', re:/תוף|תופים|מתופף|קצב/, ops:['drum','snd']},
-  {name:'צליל', re:/צליל|\sבום|פופ|צפצוף|מצפצף|רעש/, ops:['snd','note','drum']},
+  {name:'צליל', re:/צליל|\sבום|פופ|צפצוף|מצפצף|רעש|משמיע|להשמיע|ישמיע|תשמיע|לייזר|\sיורה/, ops:['snd','note','drum']},
   {name:'גודל', re:/גדל|ענק|גדול|מתכווץ|קטן|להגדיל|להקטין|גודל|קטנטן/, ops:['chsize','setsize']},
   {name:'צבע', re:/\s\S{0,2}(צבע\S*|אדומ?ה?|אדום|כחולה?|ירוקה?|צהובה?|ורודה?|סגולה?|כתומה?)(?=\s)/, ops:['chcolor','pencolor']},
   {name:'היעלמות', re:/נעלם|מתחבא|להיעלם|להתחבא|מהבהב/, ops:['hide']},
@@ -2150,6 +2221,7 @@ function checkTeach(q, list){
   if (intents.length) {
     const extra = actions.filter(b => !intents.some(i => i.ops.includes(b.op)) && !['vset', 'vchange', 'lclear'].includes(b.op));   // a counter helps, it is not something else
     if (extra.length / actions.length > .5) no.push(`רוב הקוד עושה דברים שלא ביקשת: ${[...new Set(extra.map(b => OP_KIND[b.op] || b.op))].join(', ')}.`);
+    else { const sing = intents.some(i => i.name === 'מוזיקה' || i.name === 'צליל'), odd = extra.filter(b => (!sing || !/^say/.test(b.op)) && ['say', 'sayfor', 'pendown'].includes(b.op)); if (odd.length) no.push(`בקוד יש גם ${[...new Set(odd.map(b => OP_KIND[b.op] || b.op))].join(', ')}, וזה לא מה שביקשת.`); }
   }
   // nonsense requests (no word I know at all) are not learned
   lexicon(); const LEXW = LEX_W;
@@ -2906,6 +2978,13 @@ const sharedTimer = setInterval(() => { if (sharedDb && myUid) { clearInterval(s
 const DC = {owner: '123mia123miamia', repo: 'aiwwweee-blocks', branch: 'data'};
 const DC_RUN = /[?&]dc=run\b/.test(location.search);          // this page is the teacher on GitHub's computers
 const DC_BASE = DC_RUN ? 'knowledge/' : `https://raw.githubusercontent.com/${DC.owner}/${DC.repo}/${DC.branch}/knowledge/`;
+// the inbox: everyone who opens the page sends what בוטי-AI learned there; the teacher on GitHub checks each one before it enters the center.
+// The key here is a public one: it can only add to the inbox (and read it), nothing else.
+const INBOX = {url: '', key: ''};
+const INBOX_SENT_KEY = 'wblocks-inbox-sent';
+let inboxBusy = false, inboxLast = 0;
+// new keys (sb_publishable_...) go only in apikey; old keys (a long eyJ... text) also in Authorization
+const inboxHead = () => Object.assign({apikey: INBOX.key}, /^eyJ/.test(INBOX.key) ? {Authorization: 'Bearer ' + INBOX.key} : {});
 const DC_TOKEN_KEY = 'wblocks-dc-token', DC_GOT_KEY = 'wblocks-dc-got', DC_SENT_KEY = 'wblocks-dc-sent';
 let dcIndex = null, dcState = 'connecting', dcBusy = false, dcBrainSteps = 0, dcLastSave = 0, dcLastErr = '', dcStartN = 0;
 const dcKeys = new Set();
@@ -2927,6 +3006,7 @@ function dcUI(){
   else {
     t = `במרכז הנתונים שמורים ${he(n)} דברים שהמורה לימד` + (ix.brain ? `, ומוח שהתאמן ${he(ix.brain.steps)} פעמים` : '') + '.';
     if (ix.updated) t += ` עודכן לאחרונה: ${new Date(ix.updated).toLocaleString('he-IL')}.`;
+    if (!dcToken() && INBOX.url) t += inboxLast ? ` מה שנלמד כאן נשלח לתיבה של המרכז (${new Date(inboxLast).toLocaleTimeString('he-IL')}), והמורה של המרכז יבדוק ויכניס אותו.` : ' מה שנלמד כאן נשלח לתיבה של המרכז כל כמה דקות.';
     if (dcToken()) t += dcLastErr === 'key' ? ' המפתח לא עובד: בדקו אותו והדביקו שוב.' : dcLastErr === 'net' ? ' השמירה למרכז לא הצליחה, היא תנסה שוב בעוד כמה דקות.'
       : dcLastSave ? ` מה שנלמד כאן נשמר שם (${new Date(dcLastSave).toLocaleTimeString('he-IL')}).` : ' מה שנלמד כאן יעלה לשם כל כמה דקות.';
   }
@@ -2973,7 +3053,7 @@ async function dcLoad(){
   if (b) dcBrainSteps = +b.steps || 0;
   if (Number.isInteger(idx.level) && idx.level > level) level = Math.min(8, idx.level);
   dcStartN = taught.length; dcState = 'ready'; dcUI();
-  if (dcToken()) setTimeout(dcFlush, 5000);
+  if (dcToken()) setTimeout(dcFlush, 5000); else setTimeout(inboxFlush, 8000);
 }
 // saving to the center (only with the owner's key): one commit with a new file of lessons, and the brain when it practised a lot more
 async function gh(method, path, body){
@@ -3034,6 +3114,42 @@ async function dcFlush(){
   dcBusy = false; dcUI();
 }
 setInterval(dcFlush, 3 * 60000);
+// sending to the inbox: only what can be shared (made of בוטי-AI's own words), a part at a time
+async function inboxFlush(){
+  if (DC_RUN || !INBOX.url || dcToken() || dcState !== 'ready' || inboxBusy) return; inboxBusy = true;
+  try {
+    const sentT = +keep.get(INBOX_SENT_KEY, 0) || 0;
+    let pend = taught.filter(t => !t.dc && t.s !== false && (+t.t || 0) > sentT && !dcKeys.has(tkey(t))).sort((a, b) => a.t - b.t);
+    if (pend.length > 500) { let n = 500; while (n < pend.length && pend[n].t === pend[n - 1].t) n++; pend = pend.slice(0, n); }
+    if (pend.length) {
+      const r = await fetch(INBOX.url + '/rest/v1/inbox', {method: 'POST', headers: Object.assign(inboxHead(), {'Content-Type': 'application/json', Prefer: 'return=minimal'}),
+        body: JSON.stringify(pend.map(t => ({qs: t.qs.slice(0, 3), dsl: t.dsl, cat: t.cat || ''})))});
+      if (r.ok) { keep.set(INBOX_SENT_KEY, pend[pend.length - 1].t); inboxLast = Date.now(); dcUI(); if (pend.length >= 500) setTimeout(inboxFlush, 5000); }
+    }
+  } catch (e) {}
+  inboxBusy = false;
+}
+setInterval(inboxFlush, 3 * 60000);
+// the teacher on GitHub takes everything new from the inbox, and checks each one again here before בוטי-AI learns it
+async function takeInbox(after){
+  let max = after, got = 0, added = 0;
+  if (!INBOX.url) return {max, got, added};
+  for (let page = 0; page < 30; page++) {
+    const r = await fetch(`${INBOX.url}/rest/v1/inbox?select=id,qs,dsl,cat,created_at&id=gt.${max}&order=id.asc&limit=1000`, {headers: inboxHead()});
+    if (!r.ok) break;
+    const rows = await r.json(); if (!Array.isArray(rows) || !rows.length) break;
+    for (const row of rows) {
+      max = Math.max(max, +row.id || 0); got++;
+      try {
+        const l = safeLesson(row); if (!l || dcKeys.has(tkey(l))) continue;
+        if (addLesson(l.qs, l.dsl, l.cat)) { taught.push({qs: l.qs, dsl: l.dsl, cat: l.cat, t: Date.parse(row.created_at) || Date.now(), s: true}); added++; }
+      } catch (e) {}
+    }
+    if (rows.length < 1000) break;
+  }
+  dcStartN += added; TEACHER.n = taught.length;
+  return {max, got, added};
+}
 $('dcTokGo').addEventListener('click', () => {
   const v = $('dcTok').value.trim(); $('dcTok').value = '';
   if (!/^(github_pat_|ghp_)\w{20,}$/.test(v)) { $('dcStat').textContent = 'זה לא נראה כמו מפתח של GitHub. הוא מתחיל ב-github_pat_'; return; }
@@ -3044,6 +3160,7 @@ $('dcBox').addEventListener('toggle', dcUI);
 // the teacher on GitHub's computers: the program that runs it reads what was learned from here
 if (DC_RUN) window.__dc = {
   ready: () => dcState === 'ready',
+  takeInbox,
   stat: () => ({state: dcState, taught: taught.length, start: dcStartN, lessons: LESSON_LIST.length, steps: BRAIN.steps, acc: BRAIN.acc}),
   dump: () => ({items: taught.filter(t => !dcKeys.has(tkey(t))).map(slimDc), brain: BRAIN.ready ? brainPack() : null, level})
 };

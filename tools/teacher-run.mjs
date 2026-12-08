@@ -58,6 +58,12 @@ let ready = false;
 for (let i = 0; i < 600 && !ready; i++) { await sleep(2000); try { ready = await evaluate('!!(window.__dc && window.__dc.ready())'); } catch (e) {} }
 if (!ready) throw new Error('the page did not load the data center');
 log('start', JSON.stringify(await evaluate('window.__dc.stat()')));
+// the inbox: what people's computers sent since last time; the page checks each one before it is learned
+let inboxAt = 0;
+try { inboxAt = +JSON.parse(fs.readFileSync(path.join(KN, 'index.json'), 'utf8')).inboxAt || 0; } catch (e) {}
+let inbox = {max: inboxAt, got: 0, added: 0};
+try { inbox = await evaluate(`window.__dc.takeInbox(${inboxAt})`); } catch (e) { log('could not read the inbox', e.message); }
+log('inbox', JSON.stringify(inbox));
 const end = Date.now() + MINUTES * 60000;
 while (Date.now() < end) { await sleep(Math.min(60000, end - Date.now())); log(JSON.stringify(await evaluate('window.__dc.stat()'))); }
 const dump = await evaluate('window.__dc.dump()');
@@ -96,6 +102,7 @@ function write(){
     ix.count = all.length;
   }
   if (dump.level > (+ix.level || 0)) ix.level = dump.level;
+  if (inbox.max > (+ix.inboxAt || 0)) ix.inboxAt = inbox.max;
   ix.updated = Date.now();
   fs.writeFileSync(ixFile, JSON.stringify(ix));
   return fresh.length;

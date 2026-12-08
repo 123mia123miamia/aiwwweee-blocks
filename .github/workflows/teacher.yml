@@ -2,7 +2,7 @@ name: המורה של מרכז הנתונים
 # four times a day the hidden teacher works on GitHub's computers and saves what it learned in the data branch
 on:
   schedule:
-    - cron: '23 */6 * * *'
+    - cron: '23 */3 * * *'
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -32,4 +32,4 @@ jobs:
       - name: teach
         env:
           CHROME: /usr/bin/google-chrome
-        run: node app/tools/teacher-run.mjs app dc 35
+        run: node app/tools/teacher-run.mjs app dc 25
